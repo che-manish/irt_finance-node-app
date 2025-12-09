@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ERPNext Finance - Business Flowchart</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f5f5;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1600px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 40px;
+            font-size: 2.2em;
+        }
+
+        .flowchart {
+            position: relative;
+            width: 100%;
+            min-height: 1800px;
+            margin: 0 auto;
+        }
+
+        .box {
+            position: absolute;
+            background: #e8e8e8;
+            border: 2px solid #666;
+            border-radius: 5px;
+            padding: 12px 20px;
+            text-align: center;
+            font-weight: 500;
+            color: #333;
+            min-width: 200px;
+            font-size: 14px;
+        }
+
+        .diamond {
+            position: absolute;
+            width: 220px;
+            height: 220px;
+            background: #e8e8e8;
+            border: 2px solid #666;
+            transform: rotate(45deg);
+        }
+
+        .diamond-content {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotate(-45deg);
+            text-align: center;
+            font-weight: 500;
+            color: #333;
+            width: 160px;
+            font-size: 14px;
+        }
+
+        .arrow {
+            position: absolute;
+            background: #666;
+        }
+
+        .arrow-down {
+            width: 2px;
+            height: 50px;
+        }
+
+        .arrow-down::after {
+            content: '';
+            position: absolute;
+            bottom: -6px;
+            left: -4px;
+            width: 0;
+            height: 0;
+            border-left: 5px solid transparent;
+            border-right: 5px solid transparent;
+            border-top: 8px solid #666;
+        }
+
+        .arrow-diagonal {
+            width: 2px;
+        }
+
+        .arrow-diagonal::after {
+            content: '';
+            position: absolute;
+            bottom: -6px;
+            left: -4px;
+            width: 0;
+            height: 0;
+            border-left: 5px solid transparent;
+            border-right: 5px solid transparent;
+            border-top: 8px solid #666;
+        }
+
+        .arrow-converge {
+            width: 2px;
+            transform-origin: top center;
+        }
+
+        .arrow-converge::after {
+            content: '';
+            position: absolute;
+            bottom: -6px;
+            left: -4px;
+            width: 0;
+            height: 0;
+            border-left: 5px solid transparent;
+            border-right: 5px solid transparent;
+            border-top: 8px solid #666;
+        }
+
+        .label {
+            position: absolute;
+            font-size: 13px;
+            color: #555;
+            font-weight: 500;
+        }
+
+        /* Configuration Phase - Top Section */
+        .box-1 { left: 50%; top: 0; transform: translateX(-50%); }
+        .box-2 { left: 50%; top: 60px; transform: translateX(-50%); }
+        .box-3 { left: 50%; top: 120px; transform: translateX(-50%); }
+        .box-4 { left: 50%; top: 180px; transform: translateX(-50%); }
+        .box-5 { left: 50%; top: 240px; transform: translateX(-50%); }
+        .box-6 { left: 50%; top: 300px; transform: translateX(-50%); }
+        .box-7 { left: 50%; top: 360px; transform: translateX(-50%); }
+        
+        /* Decision Diamond */
+        .diamond-1 { 
+            left: 50%; 
+            top: 420px; 
+            transform: translateX(-50%) rotate(45deg);
+        }
+
+        /* Transaction Type Labels */
+        .label-1 { left: 5%; top: 740px; }
+        .label-2 { left: 22%; top: 740px; }
+        .label-3 { left: 39%; top: 740px; }
+        .label-4 { left: 56%; top: 740px; }
+        .label-5 { left: 73%; top: 740px; }
+
+        /* Manual Entry Branch */
+        .box-8 { left: 5%; top: 820px; }
+        .box-9 { left: 5%; top: 920px; }
+        
+        /* Payment Branch */
+        .box-10 { left: 22%; top: 820px; }
+        .box-11 { left: 22%; top: 920px; }
+        
+        /* Sales Branch */
+        .box-12 { left: 39%; top: 820px; }
+        .box-13 { left: 39%; top: 920px; }
+        
+        /* Purchase Branch */
+        .box-14 { left: 56%; top: 820px; }
+        .box-15 { left: 56%; top: 920px; }
+        
+        /* Asset Branch */
+        .box-16 { left: 73%; top: 820px; }
+        .box-17 { left: 73%; top: 920px; }
+
+        /* Convergence and Reporting Phase */
+        .box-18 { left: 50%; top: 1120px; transform: translateX(-50%); }
+        .box-19 { left: 50%; top: 1200px; transform: translateX(-50%); }
+        .box-20 { left: 50%; top: 1280px; transform: translateX(-50%); }
+        .box-21 { left: 50%; top: 1360px; transform: translateX(-50%); }
+        .box-22 { left: 50%; top: 1440px; transform: translateX(-50%); }
+        .box-23 { left: 50%; top: 1520px; transform: translateX(-50%); }
+        .box-24 { left: 50%; top: 1600px; transform: translateX(-50%); }
+
+        /* Vertical arrows - Configuration Phase */
+        .arrow-1 { left: 50%; top: 40px; height: 20px; transform: translateX(-50%); }
+        .arrow-2 { left: 50%; top: 100px; height: 20px; transform: translateX(-50%); }
+        .arrow-3 { left: 50%; top: 160px; height: 20px; transform: translateX(-50%); }
+        .arrow-4 { left: 50%; top: 220px; height: 20px; transform: translateX(-50%); }
+        .arrow-5 { left: 50%; top: 280px; height: 20px; transform: translateX(-50%); }
+        .arrow-6 { left: 50%; top: 340px; height: 20px; transform: translateX(-50%); }
+        .arrow-7 { left: 50%; top: 400px; height: 20px; transform: translateX(-50%); }
+
+        /* Diagonal arrows from diamond to transaction types */
+        .arrow-8 { left: 18%; top: 540px; height: 280px; transform: rotate(-30deg); }
+        .arrow-9 { left: 33%; top: 540px; height: 280px; transform: rotate(-15deg); }
+        .arrow-10 { left: 50%; top: 540px; height: 280px; transform: translateX(-50%); }
+        .arrow-11 { left: 67%; top: 540px; height: 280px; transform: rotate(15deg); }
+        .arrow-12 { left: 82%; top: 540px; height: 280px; transform: rotate(30deg); }
+
+        /* Vertical arrows within transaction branches */
+        .arrow-13 { left: 5%; top: 870px; height: 50px; }
+        .arrow-14 { left: 22%; top: 870px; height: 50px; }
+        .arrow-15 { left: 39%; top: 870px; height: 50px; }
+        .arrow-16 { left: 56%; top: 870px; height: 50px; }
+        .arrow-17 { left: 73%; top: 870px; height: 50px; }
+
+        /* Converging arrows from transaction types to GL Entries */
+        .arrow-18 { left: 5%; top: 970px; height: 150px; transform: rotate(20deg); }
+        .arrow-19 { left: 22%; top: 970px; height: 150px; transform: rotate(10deg); }
+        .arrow-20 { left: 39%; top: 970px; height: 150px; transform: rotate(3deg); }
+        .arrow-21 { left: 56%; top: 970px; height: 150px; transform: rotate(-3deg); }
+        .arrow-22 { left: 73%; top: 970px; height: 150px; transform: rotate(-20deg); }
+
+        /* Vertical arrows - Reporting Phase */
+        .arrow-23 { left: 50%; top: 1170px; height: 30px; transform: translateX(-50%); }
+        .arrow-24 { left: 50%; top: 1250px; height: 30px; transform: translateX(-50%); }
+        .arrow-25 { left: 50%; top: 1330px; height: 30px; transform: translateX(-50%); }
+        .arrow-26 { left: 50%; top: 1410px; height: 30px; transform: translateX(-50%); }
+        .arrow-27 { left: 50%; top: 1490px; height: 30px; transform: translateX(-50%); }
+        .arrow-28 { left: 50%; top: 1570px; height: 30px; transform: translateX(-50%); }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>ERPNext Finance Module - Business Flowchart</h1>
+        
+        <div class="flowchart">
+            <!-- Configuration Phase -->
+            <div class="box box-1">Create Tax Templates</div>
+            <div class="arrow arrow-down arrow-1"></div>
+
+            <div class="box box-2">Create Payment Terms</div>
+            <div class="arrow arrow-down arrow-2"></div>
+
+            <div class="box box-3">Create Mode of Payment</div>
+            <div class="arrow arrow-down arrow-3"></div>
+
+            <div class="box box-4">Create Finance Book</div>
+            <div class="arrow arrow-down arrow-4"></div>
+
+            <div class="box box-5">Configuration Complete</div>
+            <div class="arrow arrow-down arrow-5"></div>
+
+            <div class="box box-6">Transaction Phase</div>
+            <div class="arrow arrow-down arrow-6"></div>
+
+            <!-- Decision Point -->
+            <div class="diamond diamond-1">
+                <div class="diamond-content">Transaction Type?</div>
+            </div>
+
+            <!-- Transaction Type Labels -->
+            <div class="label label-1">Manual Entry</div>
+            <div class="label label-2">Payment</div>
+            <div class="label label-3">Sales</div>
+            <div class="label label-4">Purchase</div>
+            <div class="label label-5">Asset</div>
+
+            <!-- Manual Entry Branch -->
+            <div class="arrow arrow-diagonal arrow-8"></div>
+            <div class="box box-8">Create Journal Entry</div>
+            <div class="arrow arrow-down arrow-13"></div>
+            <div class="box box-9">Submit Journal Entry</div>
+
+            <!-- Payment Branch -->
+            <div class="arrow arrow-diagonal arrow-9"></div>
+            <div class="box box-10">Create Payment Entry</div>
+            <div class="arrow arrow-down arrow-14"></div>
+            <div class="box box-11">Submit Payment Entry</div>
+
+            <!-- Sales Branch -->
+            <div class="arrow arrow-diagonal arrow-10"></div>
+            <div class="box box-12">Create Sales Invoice</div>
+            <div class="arrow arrow-down arrow-15"></div>
+            <div class="box box-13">Submit Sales Invoice</div>
+
+            <!-- Purchase Branch -->
+            <div class="arrow arrow-diagonal arrow-11"></div>
+            <div class="box box-14">Create Purchase Invoice</div>
+            <div class="arrow arrow-down arrow-16"></div>
+            <div class="box box-15">Submit Purchase Invoice</div>
+
+            <!-- Asset Branch -->
+            <div class="arrow arrow-diagonal arrow-12"></div>
+            <div class="box box-16">Create Asset</div>
+            <div class="arrow arrow-down arrow-17"></div>
+            <div class="box box-17">Submit Asset</div>
+
+            <!-- Converging arrows from transaction types to GL Entries -->
+            <div class="arrow arrow-converge arrow-18"></div>
+            <div class="arrow arrow-converge arrow-19"></div>
+            <div class="arrow arrow-converge arrow-20"></div>
+            <div class="arrow arrow-converge arrow-21"></div>
+            <div class="arrow arrow-converge arrow-22"></div>
+
+            <!-- Converge: GL Entries -->
+            <div class="box box-18">GL Entries Created</div>
+
+            <!-- Reporting Phase -->
+            <div class="arrow arrow-down arrow-23"></div>
+            <div class="box box-19">Reporting Phase</div>
+            <div class="arrow arrow-down arrow-24"></div>
+            <div class="box box-20">View GL Entries</div>
+            <div class="arrow arrow-down arrow-25"></div>
+            <div class="box box-21">Bank Reconciliation</div>
+            <div class="arrow arrow-down arrow-26"></div>
+            <div class="box box-22">Budget vs Actual</div>
+            <div class="arrow arrow-down arrow-27"></div>
+            <div class="box box-23">Account Closing Balance</div>
+            <div class="arrow arrow-down arrow-28"></div>
+            <div class="box box-24">Financial Reports</div>
+        </div>
+    </div>
+</body>
+</html>

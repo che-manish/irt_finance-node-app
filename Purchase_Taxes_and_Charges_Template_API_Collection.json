@@ -1,0 +1,191 @@
+{
+  "info": {
+    "name": "Purchase Taxes and Charges Template API Collection",
+    "description": "Complete API collection for Purchase Taxes and Charges Template module with all CRUD operations",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "GET All Purchase Taxes and Charges Templates",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/purchaseTaxesAndChargesTemplates?companyId=&taxCategoryId=&isDefault=&page=1&limit=10",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "v1", "purchaseTaxesAndChargesTemplates"],
+          "query": [
+            {
+              "key": "companyId",
+              "value": "",
+              "description": "Filter by company ID",
+              "disabled": true
+            },
+            {
+              "key": "taxCategoryId",
+              "value": "",
+              "description": "Filter by tax category ID",
+              "disabled": true
+            },
+            {
+              "key": "isDefault",
+              "value": "",
+              "description": "Filter by default status (true/false)",
+              "disabled": true
+            },
+            {
+              "key": "page",
+              "value": "1",
+              "description": "Page number"
+            },
+            {
+              "key": "limit",
+              "value": "10",
+              "description": "Items per page"
+            }
+          ]
+        },
+        "description": "Get all purchase taxes and charges templates with optional filters. Returns only active templates by default (isActive=true). Empty query parameters are ignored."
+      },
+      "response": []
+    },
+    {
+      "name": "GET Purchase Taxes and Charges Template by ID",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/purchaseTaxesAndChargesTemplates/:id",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "v1", "purchaseTaxesAndChargesTemplates", ":id"],
+          "variable": [
+            {
+              "key": "id",
+              "value": "purchase_taxes_and_charges_template_id_here",
+              "description": "Purchase Taxes and Charges Template ID"
+            }
+          ]
+        },
+        "description": "Get a specific purchase taxes and charges template by ID. Returns only if template is active (isActive=true). Includes all taxes."
+      },
+      "response": []
+    },
+    {
+      "name": "POST Create Purchase Taxes and Charges Template",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Standard Purchase Tax Template\",\n  \"companyId\": \"company_id_here\",\n  \"taxCategoryId\": \"tax_category_id_here\",\n  \"isDefault\": false,\n  \"taxes\": [\n    {\n      \"chargeType\": \"On Net Total\",\n      \"accountHeadId\": \"account_id_here\",\n      \"description\": \"GST 18%\",\n      \"rate\": \"18.00\",\n      \"costCenterId\": \"cost_center_id_here\",\n      \"includedInPrintRate\": false,\n      \"includedInPaidAmount\": false,\n      \"setByItemTaxTemplate\": false,\n      \"dontRecomputeTax\": false\n    }\n  ]\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/purchaseTaxesAndChargesTemplates",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "v1", "purchaseTaxesAndChargesTemplates"]
+        },
+        "description": "Create a new purchase taxes and charges template. All Frappe validations are applied. If isDefault is true, other default templates for the company will be unset."
+      },
+      "response": []
+    },
+    {
+      "name": "PUT Update Purchase Taxes and Charges Template",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Updated Purchase Tax Template\",\n  \"isDefault\": true,\n  \"taxes\": [\n    {\n      \"chargeType\": \"On Net Total\",\n      \"accountHeadId\": \"account_id_here\",\n      \"description\": \"GST 18% Updated\",\n      \"rate\": \"18.00\",\n      \"includedInPrintRate\": false,\n      \"includedInPaidAmount\": false\n    }\n  ]\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/purchaseTaxesAndChargesTemplates/:id",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "v1", "purchaseTaxesAndChargesTemplates", ":id"],
+          "variable": [
+            {
+              "key": "id",
+              "value": "purchase_taxes_and_charges_template_id_here",
+              "description": "Purchase Taxes and Charges Template ID"
+            }
+          ]
+        },
+        "description": "Update an existing purchase taxes and charges template. All fields are optional. If taxes are provided, existing taxes will be replaced. All Frappe validations are applied."
+      },
+      "response": []
+    },
+    {
+      "name": "DELETE Purchase Taxes and Charges Template",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/purchaseTaxesAndChargesTemplates/:id",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "v1", "purchaseTaxesAndChargesTemplates", ":id"],
+          "variable": [
+            {
+              "key": "id",
+              "value": "purchase_taxes_and_charges_template_id_here",
+              "description": "Purchase Taxes and Charges Template ID"
+            }
+          ]
+        },
+        "description": "Soft delete a purchase taxes and charges template (sets isActive=false). Cannot delete default template. Returns success response with template ID and title."
+      },
+      "response": []
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000",
+      "type": "string"
+    },
+    {
+      "key": "token",
+      "value": "your_auth_token_here",
+      "type": "string"
+    }
+  ]
+}
+
